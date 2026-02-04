@@ -2,7 +2,12 @@
   "manifest_version": 3,
   "name": "Website Performance Analyzer Tool",
   "short_name": "Perf Analyzer",
+  "homepage_url": "https://github.com/hksm-app/perf-analyzer",
   "author": "Hikasami",
+  "developer": {
+    "name": "Nikita Kononenko",
+    "url": "https://github.com/jadnast"
+  },
   "version": "1.0.0",
   "description": "Adds a DevTools panel that audits performance, accessibility, best practices, and SEO.",
   "icons": {
