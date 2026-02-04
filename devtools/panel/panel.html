@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>Web Analyzer Tool</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="title" data-i18n="appTitle">Web Analyzer Tool</div>
+      <div class="actions">
+        <button
+          id="analyzeBtn"
+          class="btn primary"
+          data-i18n="analyzeButton"
+        >
+          Analyze
+        </button>
+        <button id="copyBtn" class="btn" data-i18n="copyButton">
+          Copy report
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="summary">
+        <div class="score">
+          <div class="score-label" data-i18n="overallScoreLabel">
+            Overall score
+          </div>
+          <div id="scoreValue" class="score-value">--</div>
+        </div>
+        <div class="status">
+          <div class="status-label" data-i18n="statusLabel">Status</div>
+          <div id="statusText" class="status-text" data-i18n="statusReady">
+            Ready
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <h2 data-i18n="keyMetricsHeading">Key metrics</h2>
+        <div id="metricsGrid" class="grid">
+          <div class="metric">
+            <div class="metric-label" data-i18n="metricTtfb">TTFB</div>
+            <div id="ttfbValue" class="metric-value">--</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label" data-i18n="metricFcp">FCP</div>
+            <div id="fcpValue" class="metric-value">--</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label" data-i18n="metricLcp">LCP</div>
+            <div id="lcpValue" class="metric-value">--</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label" data-i18n="metricCls">CLS</div>
+            <div id="clsValue" class="metric-value">--</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label" data-i18n="metricTbt">
+              Total blocking time
+            </div>
+            <div id="tbtValue" class="metric-value">--</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label" data-i18n="metricDcl">
+              DOMContentLoaded
+            </div>
+            <div id="dclValue" class="metric-value">--</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label" data-i18n="metricLoad">Load</div>
+            <div id="loadValue" class="metric-value">--</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label" data-i18n="metricTransfer">
+              Total transfer
+            </div>
+            <div id="transferValue" class="metric-value">--</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories">
+        <h2 data-i18n="auditsHeading">Audits</h2>
+        <div class="category-grid">
+          <div class="category">
+            <div class="category-header">
+              <div class="category-title" data-i18n="categoryPerformance">
+                Performance
+              </div>
+              <div id="perfScore" class="category-score">--</div>
+            </div>
+            <div id="perfItems" class="category-items"></div>
+          </div>
+          <div class="category">
+            <div class="category-header">
+              <div class="category-title" data-i18n="categoryAccessibility">
+                Accessibility
+              </div>
+              <div id="a11yScore" class="category-score">--</div>
+            </div>
+            <div id="a11yItems" class="category-items"></div>
+          </div>
+          <div class="category">
+            <div class="category-header">
+              <div class="category-title" data-i18n="categoryBestPractices">
+                Best practices
+              </div>
+              <div id="bpScore" class="category-score">--</div>
+            </div>
+            <div id="bpItems" class="category-items"></div>
+          </div>
+          <div class="category">
+            <div class="category-header">
+              <div class="category-title" data-i18n="categorySeo">SEO</div>
+              <div id="seoScore" class="category-score">--</div>
+            </div>
+            <div id="seoItems" class="category-items"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="details">
+        <h2 data-i18n="detailsHeading">Details</h2>
+        <div class="detail-row">
+          <div class="detail-label" data-i18n="detailResources">
+            Resources
+          </div>
+          <div id="resourceCount" class="detail-value">--</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label" data-i18n="detailJsTransfer">
+            JS transfer
+          </div>
+          <div class="detail-value">
+            <span id="jsTransfer">--</span>
+            <button
+              id="toggleJsResourcesBtn"
+              class="detail-toggle"
+              aria-expanded="false"
+            >
+              <span class="detail-toggle-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.22725 4.10225C2.44692 3.88258 2.80308 3.88258 3.02275 4.10225L6 7.0795L8.97725 4.10225C9.19692 3.88258 9.55308 3.88258 9.77275 4.10225C9.99242 4.32192 9.99242 4.67808 9.77275 4.89775L6.39775 8.27275C6.17808 8.49242 5.82192 8.49242 5.60225 8.27275L2.22725 4.89775C2.00758 4.67808 2.00758 4.32192 2.22725 4.10225Z" fill="#F8F8F8"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div id="jsResourcesList" class="resources-list hidden"></div>
+        <div class="detail-row">
+          <div class="detail-label" data-i18n="detailCssTransfer">
+            CSS transfer
+          </div>
+          <div class="detail-value">
+            <span id="cssTransfer">--</span>
+            <button
+              id="toggleCssResourcesBtn"
+              class="detail-toggle"
+              aria-expanded="false"
+            >
+              <span class="detail-toggle-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.22725 4.10225C2.44692 3.88258 2.80308 3.88258 3.02275 4.10225L6 7.0795L8.97725 4.10225C9.19692 3.88258 9.55308 3.88258 9.77275 4.10225C9.99242 4.32192 9.99242 4.67808 9.77275 4.89775L6.39775 8.27275C6.17808 8.49242 5.82192 8.49242 5.60225 8.27275L2.22725 4.89775C2.00758 4.67808 2.00758 4.32192 2.22725 4.10225Z" fill="#F8F8F8"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div id="cssResourcesList" class="resources-list hidden"></div>
+        <div class="detail-row">
+          <div class="detail-label" data-i18n="detailOtherResources">
+            Other resources
+          </div>
+          <div class="detail-value">
+            <button
+              id="toggleOtherResourcesBtn"
+              class="detail-toggle"
+              aria-expanded="false"
+            >
+              <span class="detail-toggle-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.22725 4.10225C2.44692 3.88258 2.80308 3.88258 3.02275 4.10225L6 7.0795L8.97725 4.10225C9.19692 3.88258 9.55308 3.88258 9.77275 4.10225C9.99242 4.32192 9.99242 4.67808 9.77275 4.89775L6.39775 8.27275C6.17808 8.49242 5.82192 8.49242 5.60225 8.27275L2.22725 4.89775C2.00758 4.67808 2.00758 4.32192 2.22725 4.10225Z" fill="#F8F8F8"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div id="otherResourcesList" class="resources-list hidden"></div>
+        <div class="detail-row">
+          <div class="detail-label" data-i18n="detailResourceTime">
+            Total resource time
+          </div>
+          <div id="resourceTime" class="detail-value">--</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label" data-i18n="detailJsHeap">JS heap used</div>
+          <div id="jsHeap" class="detail-value">--</div>
+        </div>
+      </section>
+
+      <section class="raw">
+        <h2 data-i18n="rawHeading">Raw report</h2>
+        <textarea id="rawReport" readonly></textarea>
+      </section>
+    </main>
+
+    <script src="devtools-panel.js"></script>
+  </body>
+</html>
