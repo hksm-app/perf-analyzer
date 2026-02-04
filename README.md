@@ -3,6 +3,8 @@
 Firefox DevTools panel that audits the current page and summarizes
 performance, accessibility, best practices, and SEO signals.
 
+![Website Performance Analyzer Tool preview](.github/image.png)
+
 ## What it does
 
 - Runs a fresh audit with a full reload (cache disabled).
